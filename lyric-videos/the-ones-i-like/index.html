@@ -67,39 +67,60 @@ body {
   background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(8, 4, 14, .45) 100%);
 }
 .text { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
-.lyric {
-  position: absolute; left: 50%; top: 67%;
-  display: flex; flex-direction: column; align-items: center; gap: 1.2cqw;
-  font-family: var(--display);
-  text-transform: uppercase;
-  line-height: .98;
-  white-space: nowrap;
-  visibility: hidden;
-}
-.row { display: flex; gap: .24em; align-items: center; justify-content: center; }
-.row.s { font-size: 10.5cqw; }
-.row.m { font-size: 13cqw; }
-.row.l { font-size: 19cqw; }
-.row.xl { font-size: 24cqw; }
-.row.tag { font-size: 5.2cqw; letter-spacing: .28em; }
+.lyric { position: absolute; inset: 0; visibility: hidden; font-family: var(--display); text-transform: uppercase; line-height: .98; white-space: nowrap; }
+.blk { position: absolute; display: flex; flex-direction: column; gap: 1.2cqw; will-change: transform, opacity; }
+.blk.stack .row { position: absolute; left: 0; top: 0; transform: translate(-50%, -50%); }
+.blk.tag { letter-spacing: .28em; }
+.row { display: flex; gap: .24em; align-items: center; justify-content: center; will-change: transform; }
+.w, .c { display: inline-block; will-change: transform, opacity; }
 .w {
-  display: inline-block;
   color: #fff;
   -webkit-text-stroke: .13em var(--ink);
   paint-order: stroke fill;
   text-shadow: .055em .07em 0 var(--pink);
-  will-change: transform, opacity;
 }
-.w.like { color: var(--yellow); text-shadow: .055em .07em 0 var(--pink); }
+.w.like { color: var(--yellow); }
+.w.pinkw { color: var(--pink); -webkit-text-stroke: .13em #fff; text-shadow: .055em .07em 0 var(--ink); }
 .w.never {
   background: var(--pink); color: #fff;
-  -webkit-text-stroke: 0;
-  text-shadow: none;
+  -webkit-text-stroke: 0; text-shadow: none;
   padding: .02em .16em .06em;
   box-shadow: .06em .07em 0 var(--ink);
 }
-.w.q { color: var(--yellow); }
-.row.tag .w { -webkit-text-stroke: .2em var(--ink); text-shadow: none; }
+.w.chip {
+  background: var(--ink); color: #fff;
+  -webkit-text-stroke: 0; text-shadow: none;
+  padding: .06em .22em .1em;
+}
+.w.hl {
+  position: relative; z-index: 0;
+  color: var(--ink); -webkit-text-stroke: 0; text-shadow: none;
+  padding: .02em .14em .06em;
+}
+.w.hl::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: var(--yellow); box-shadow: .06em .07em 0 var(--ink);
+  transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+}
+.w.strike { position: relative; }
+.w.strike::after {
+  content: ""; position: absolute; left: -5%; right: -5%; top: 43%; height: .17em;
+  background: var(--pink); box-shadow: 0 0 0 .035em var(--ink);
+  transform-origin: 0 50%; transform: rotate(-7deg) scaleX(var(--p, 0));
+}
+.row.barY, .row.barP { padding: .1em .8em .14em; box-shadow: .07em .09em 0 var(--ink); }
+.row.barY { background: var(--yellow); }
+.row.barP { background: var(--pink); }
+.row.barY .w, .row.barP .w { -webkit-text-stroke: 0; text-shadow: none; }
+.row.barY .w { color: var(--ink); }
+.blk.tag .w { -webkit-text-stroke: .2em var(--ink); text-shadow: none; }
+
+.logo { position: absolute; left: 50%; top: 5.6%; width: 31cqw; transform: translate(-50%, -50%); pointer-events: none; will-change: transform, opacity; }
+.logo svg { display: block; width: 100%; height: auto; overflow: visible; }
+.logo .edge { fill: var(--ink); stroke: var(--ink); stroke-width: 30; stroke-linejoin: round; }
+.logo .edge .m { fill: none; stroke-width: 88; }
+.logo .face { fill: #fbcc0a; }
+.logo .face .m { fill: none; stroke: #fbcc0a; stroke-width: 58; }
 
 .guide { position: absolute; inset: 0; pointer-events: none; }
 .guide i { position: absolute; background: rgba(255, 46, 126, .2); border: 1px dashed rgba(255, 255, 255, .55); }
@@ -156,7 +177,7 @@ h2 {
   width: 100%; text-align: left; background: none; border: 0;
   border-bottom: 1px solid var(--line);
   color: var(--fg); font: inherit; cursor: pointer;
-  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 10px;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 2px 10px;
   padding: 9px 6px;
 }
 .cues button:hover { background: var(--panel); }
@@ -175,6 +196,7 @@ h2 {
       <div class="flash" id="flash"></div>
       <div class="vig"></div>
       <div class="text" id="text"></div>
+      <div class="logo" id="logo" aria-label="myxy"><svg viewBox="0 196 2000 262" role="img"><g class="edge"><path class="m" d="M37 427V210M37 300Q37 239 100 239H228Q291 239 291 300V427M291 300Q291 239 355 239H485Q548 239 548 300V427"/><path d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/><path d="M1068 224H1178L1293 297L1412 224H1520L1348 331L1518 438H1410L1292 366L1175 436H1068L1237 331Z"/><path transform="translate(942 11)" d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/></g><g class="face"><path class="m" d="M37 427V210M37 300Q37 239 100 239H228Q291 239 291 300V427M291 300Q291 239 355 239H485Q548 239 548 300V427"/><path d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/><path d="M1068 224H1178L1293 297L1412 224H1520L1348 331L1518 438H1410L1292 366L1175 436H1068L1237 331Z"/><path transform="translate(942 11)" d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/></g></svg></div>
       <div class="guide" id="guide" hidden><i class="t"></i><i class="r"></i><i class="b"></i></div>
       <button class="bigplay" id="bigplay" aria-label="Play">
         <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg>
@@ -190,6 +212,7 @@ h2 {
     <div class="switches">
       <label class="sw"><input type="checkbox" id="swText" checked><span>Text</span></label>
       <label class="sw"><input type="checkbox" id="swCam" checked><span>Camera moves</span></label>
+      <label class="sw"><input type="checkbox" id="swLogo" checked><span>Logo</span></label>
       <label class="sw"><input type="checkbox" id="swGuide"><span>Shorts safe zones</span></label>
       <label class="sw"><input type="checkbox" id="swLoop" checked><span>Loop</span></label>
     </div>
@@ -215,44 +238,61 @@ h2 {
   var DUR = 17.5;
 
   // ---------- Lyric timing (seconds, from the vocal) ----------
-  // word: [text, time, class]
+  // Every line gets its own treatment. block: where it sits (x,y in % of frame, ax = anchor 0 left / .5 centre / 1 right),
+  // how its words arrive (anim) and how it leaves (exit). row: [size in % of frame width, words, row style]
+  // word: [text, time, style, {letters, wave}]
+  var W = { letters: 1, wave: 1 };
   var LINES = [
-    { in: 0.25, out: 1.36, rot: 0, rows: [
-      ['tag', [['The', 0.25], ['Ones', 0.5], ['I', 0.75], ['Like', 0.9]]] ] },
+    { in: 0.25, out: 1.36, say: 'Title tag: The Ones I Like', name: 'small tag, low', blocks: [
+      { x: 50, y: 80, ax: .5, rot: 0, anim: 'rise', exit: 'up', cls: 'tag', rows: [[5.2, [['The', 0.25], ['Ones', 0.5], ['I', 0.75], ['Like', 0.9]]]] } ] },
 
-    { in: 1.46, out: 3.38, rot: -4, rows: [
-      ['s', [['How', 1.46], ['comes', 1.70]]],
-      ['m', [['the', 2.00], ['ones', 2.24]]],
-      ['xl', [['I', 2.54], ['like', 2.74, 'like']]] ] },
-    { in: 3.46, out: 5.66, rot: 3, rows: [
-      ['s', [['they', 3.46], ['seem', 3.66], ['to', 3.96]]],
-      ['xl', [['never', 4.22, 'never']]],
-      ['l', [['like', 4.74, 'like'], ['me', 5.22]]] ] },
-    { in: 5.74, out: 7.42, rot: -3, rows: [
-      ['s', [['and', 5.74], ['the', 5.98], ['ones', 6.22]]],
-      ['m', [['that', 6.46], ['like', 6.74, 'like'], ['me', 7.24]]] ] },
-    { in: 7.50, out: 9.36, rot: 4, rows: [
-      ['s', [['I', 7.50], ['seem', 7.70], ['to', 7.96]]],
-      ['xl', [['never', 8.24, 'never']]],
-      ['xl', [['like', 8.76, 'like']]] ] },
+    { in: 1.46, out: 3.38, say: 'How comes the ones I like', name: 'stacked slam, lower left', blocks: [
+      { x: 7, y: 69, ax: 0, rot: -4, anim: 'slam', exit: 'pop', rows: [
+        [10.5, [['How', 1.46], ['comes', 1.70]]],
+        [13, [['the', 2.00], ['ones', 2.24]]],
+        [24, [['I', 2.54], ['like', 2.74, 'like']]] ] } ] },
 
-    { in: 9.46, out: 11.36, rot: 3, rows: [
-      ['s', [['How', 9.46], ['comes', 9.70]]],
-      ['m', [['the', 9.98], ['ones', 10.22]]],
-      ['xl', [['I', 10.52], ['like', 10.74, 'like']]] ] },
-    { in: 11.44, out: 13.66, rot: -4, rows: [
-      ['s', [['they', 11.44], ['seem', 11.68], ['to', 11.96]]],
-      ['xl', [['never', 12.24, 'never']]],
-      ['l', [['like', 12.74, 'like'], ['me', 13.22]]] ] },
-    { in: 13.74, out: 15.70, rot: 3, rows: [
-      ['s', [['and', 13.74], ['the', 13.96], ['ones', 14.18]]],
-      ['m', [['that', 14.46], ['like', 14.72, 'like'], ['me', 15.22]]] ] },
-    { in: 15.84, out: 16.76, rot: -5, rows: [
-      ['m', [['I', 15.84], ["don't", 15.98]]],
-      ['l', [['know', 16.24]]] ] },
-    { in: 16.84, out: 99, rot: 5, rows: [
-      ['m', [['I', 16.84], ["don't", 16.98]]],
-      ['xl', [['know', 17.24], ['?', 17.34, 'q']]] ] }
+    { in: 3.46, out: 5.66, say: 'they seem to never like me', name: 'split top and bottom, NEVER stamped', blocks: [
+      { x: 50, y: 13, ax: .5, rot: -2, anim: 'rise', exit: 'up', rows: [[9.5, [['they', 3.46, 'chip'], ['seem', 3.66, 'chip'], ['to', 3.96, 'chip']]]] },
+      { x: 50, y: 69, ax: .5, rot: -8, anim: 'stamp', exit: 'fall', rows: [[27, [['never', 4.22, 'never']]]] },
+      { x: 50, y: 83, ax: .5, rot: -3, anim: 'wipe', exit: 'fall', rows: [[16, [['like', 4.74, 'hl'], ['me', 5.22, 'hl']]]] } ] },
+
+    { in: 5.74, out: 7.42, say: 'and the ones that like me', name: 'ribbons shooting in from both sides', blocks: [
+      { x: -3, y: 73, ax: 0, rot: -4, anim: 'pop', exit: 'left', rowAnim: 'left', rows: [[11, [['and', 5.74], ['the', 5.98], ['ones', 6.22]], 'barY']] },
+      { x: 103, y: 84, ax: 1, rot: -4, anim: 'pop', exit: 'right', rowAnim: 'right', rows: [[13, [['that', 6.46], ['like', 6.74], ['me', 7.24]], 'barP']] } ] },
+
+    { in: 7.50, out: 9.36, say: 'I seem to never like', name: 'one giant word at a time, NEVER struck through', blocks: [
+      { x: 50, y: 66, ax: .5, rot: 3, anim: 'flash', exit: 'shrink', cls: 'stack', rows: [
+        [38, [['I', 7.50]]], [30, [['seem', 7.70]]], [36, [['to', 7.96]]],
+        [27, [['never', 8.24, 'strike']]], [36, [['like', 8.76, 'like']]] ] } ] },
+
+    { in: 9.46, out: 11.36, say: 'How comes the ones I like', name: 'scattered around her face', blocks: [
+      { x: 6, y: 13.5, ax: 0, rot: -6, anim: 'left', exit: 'left', rows: [[12, [['How', 9.46], ['comes', 9.70]]]] },
+      { x: 94, y: 70, ax: 1, rot: 5, anim: 'right', exit: 'right', rows: [[13, [['the', 9.98, 'chip'], ['ones', 10.22, 'chip']]]] },
+      { x: 50, y: 84, ax: .5, rot: -3, anim: 'zoom', exit: 'pop', rows: [[26, [['I', 10.52], ['like', 10.74, 'pinkw']]]] } ] },
+
+    { in: 11.44, out: 13.66, say: 'they seem to never like me', name: 'NEVER drops in letter by letter, highlighter swipe', blocks: [
+      { x: 50, y: 53, ax: .5, rot: 2, anim: 'rise', exit: 'up', rows: [[9.5, [['they', 11.44], ['seem', 11.68], ['to', 11.96]]]] },
+      { x: 50, y: 64, ax: .5, rot: 2, anim: 'drop', exit: 'fall', rows: [[27, [['never', 12.24, 'like', { letters: 1 }]]]] },
+      { x: 50, y: 78, ax: .5, rot: 2, anim: 'wipe', exit: 'fall', rows: [[16, [['like', 12.74, 'hl'], ['me', 13.22, 'hl']]]] } ] },
+
+    { in: 13.74, out: 15.70, say: 'and the ones that like me', name: 'slanted headline flipping in at the top', blocks: [
+      { x: 50, y: 17, ax: .5, rot: -3, skew: -10, anim: 'flip', exit: 'up', rows: [
+        [11, [['and', 13.74], ['the', 13.96], ['ones', 14.18]]],
+        [15, [['that', 14.46], ['like', 14.72, 'like'], ['me', 15.22]]] ] } ] },
+
+    { in: 15.84, out: 16.76, say: "I don't know", name: 'wavy shrug, lower left', blocks: [
+      { x: 8, y: 72, ax: 0, rot: -7, anim: 'rise', exit: 'left', rows: [
+        [13, [['I', 15.84, '', W], ["don't", 15.98, '', W]]],
+        [21, [['know', 16.24, '', W]]] ] } ] },
+
+    { in: 16.84, out: 99, say: "I don't know?", name: 'big wavy finish with question marks popping around her', blocks: [
+      { x: 50, y: 71, ax: .5, rot: 4, anim: 'slam', exit: 'pop', rows: [
+        [13, [['I', 16.84], ["don't", 16.98]]],
+        [27, [['know', 17.22, 'like', W]]] ] },
+      { x: 84, y: 55, ax: .5, rot: 14, anim: 'zoom', exit: 'pop', rows: [[22, [['?', 17.28, 'pinkw']]]] },
+      { x: 15, y: 58, ax: .5, rot: -16, anim: 'zoom', exit: 'pop', rows: [[16, [['?', 17.34, 'like']]]] },
+      { x: 76, y: 88, ax: .5, rot: 8, anim: 'zoom', exit: 'pop', rows: [[13, [['?', 17.40]]]] } ] }
   ];
 
   // ---------- Camera: one move per shot, cut to the picture edits ----------
@@ -282,18 +322,37 @@ h2 {
   LINES.forEach(function (line) {
     var el = document.createElement('div');
     el.className = 'lyric';
-    line.el = el; line.words = [];
-    line.rows.forEach(function (row) {
-      var r = document.createElement('div');
-      r.className = 'row ' + row[0];
-      row[1].forEach(function (w) {
-        var s = document.createElement('span');
-        s.className = 'w' + (w[2] ? ' ' + w[2] : '');
-        s.textContent = w[0];
-        r.appendChild(s);
-        line.words.push({ el: s, t: w[1] - 0.04, kind: w[2] || '', spin: (rnd() - 0.5) * 22, tag: row[0] === 'tag' });
+    line.el = el;
+    line.blocks.forEach(function (B) {
+      var be = document.createElement('div');
+      be.className = 'blk' + (B.cls ? ' ' + B.cls : '');
+      be.style.left = B.x + '%'; be.style.top = B.y + '%';
+      be.style.alignItems = B.ax === 0 ? 'flex-start' : B.ax === 1 ? 'flex-end' : 'center';
+      B.el = be; B.pieces = [];
+      B.rows.forEach(function (row) {
+        var r = document.createElement('div');
+        r.className = 'row' + (row[2] ? ' ' + row[2] : '');
+        r.style.fontSize = row[0] + 'cqw';
+        if (B.rowAnim) B.pieces.push({ el: r, t: row[1][0][1] - 0.12, anim: B.rowAnim, kind: '', spin: 0, row: true });
+        row[1].forEach(function (w) {
+          var s = document.createElement('span'), o = w[3] || {};
+          s.className = 'w' + (w[2] ? ' ' + w[2] : '');
+          if (o.letters) {
+            w[0].split('').forEach(function (ch, i) {
+              var c = document.createElement('span');
+              c.className = 'c'; c.textContent = ch; s.appendChild(c);
+              B.pieces.push({ el: c, t: w[1] - 0.04 + i * 0.032, anim: B.anim, kind: w[2] || '', spin: (rnd() - 0.5) * 30, wave: o.wave ? i + 1 : 0 });
+            });
+          } else {
+            s.textContent = w[0];
+            B.pieces.push({ el: s, t: w[1] - 0.04, anim: B.anim, kind: w[2] || '', spin: (rnd() - 0.5) * 22 });
+          }
+          r.appendChild(s);
+        });
+        be.appendChild(r);
       });
-      el.appendChild(r);
+      if (B.anim === 'flash') B.pieces.forEach(function (pc, i) { pc.until = B.pieces[i + 1] ? B.pieces[i + 1].t : 1e9; });
+      el.appendChild(be);
     });
     textLayer.appendChild(el);
   });
@@ -303,13 +362,13 @@ h2 {
   function tc(t) { var s = Math.floor(t); return '0:' + (s < 10 ? '0' : '') + s + '.' + Math.floor((t - s) * 10); }
   var cueEls = [];
   LINES.forEach(function (line) {
-    var words = line.words.map(function (w) { return w.el.textContent; }).join(' ').replace(' ?', '?');
     var li = document.createElement('li'), b = document.createElement('button');
     b.type = 'button';
-    b.innerHTML = '<span class="tc"></span><span class="ly"></span><span class="cam"></span>';
+    b.innerHTML = '<span class="tc"></span><span class="ly"></span><span class="cam"></span><span class="cam"></span>';
     b.children[0].textContent = tc(line.in);
-    b.children[1].textContent = line.words[0].tag ? 'Title tag: ' + words : words;
-    b.children[2].textContent = 'Camera: ' + shotAt(line.in + 0.2).label.toLowerCase();
+    b.children[1].textContent = line.say;
+    b.children[2].textContent = 'Text: ' + line.name;
+    b.children[3].textContent = 'Camera: ' + shotAt(line.in + 0.2).label.toLowerCase();
     b.addEventListener('click', function () { seek(Math.max(0, line.in - 0.15)); play(); });
     li.appendChild(b); $('cues').appendChild(li);
     cueEls.push({ el: b, line: line });
@@ -320,8 +379,46 @@ h2 {
   function lerp(a, b, p) { return a + (b - a) * p; }
   function back(p) { var c1 = 1.70158, c3 = c1 + 1, q = p - 1; return 1 + c3 * q * q * q + c1 * q * q; }
   function smooth(p) { return p * p * (3 - 2 * p); }
+  function out3(p) { var q = 1 - p; return 1 - q * q * q; }
+  function bounce(p) {
+    var n = 7.5625, d = 2.75;
+    if (p < 1 / d) return n * p * p;
+    if (p < 2 / d) return n * (p -= 1.5 / d) * p + 0.75;
+    if (p < 2.5 / d) return n * (p -= 2.25 / d) * p + 0.9375;
+    return n * (p -= 2.625 / d) * p + 0.984375;
+  }
+  var DURS = { slam: 0.17, pop: 0.16, zoom: 0.22, stamp: 0.12, left: 0.22, right: 0.22, rise: 0.2, drop: 0.45, flip: 0.26, wipe: 0.22, flash: 0.14 };
 
-  var useCam = true, useText = true;
+  function piece(pc, t) {
+    var st = pc.el.style, dt = t - pc.t;
+    if (dt < 0 || (pc.until && t >= pc.until)) { st.opacity = 0; return; }
+    var p = clamp(dt / DURS[pc.anim]), e = back(p), o = out3(p);
+    var sc = 1, rot = 0, tx = 0, ty = 0, sk = 0, op = Math.min(1, p * 3), pre = '';
+    switch (pc.anim) {
+      case 'slam': sc = lerp(pc.kind === 'like' ? 2.8 : 2.1, 1, e); rot = pc.spin * (1 - e); break;
+      case 'pop': sc = lerp(0.3, 1, e); break;
+      case 'zoom': sc = lerp(0, 1, e); rot = -40 * (1 - o); break;
+      case 'stamp':
+        sc = lerp(4, 1, p * p);
+        if (dt > 0.12) sc *= 1 + 0.12 * Math.exp(-(dt - 0.12) * 14) * Math.sin((dt - 0.12) * 40);
+        op = Math.min(1, p * 2); break;
+      case 'left': tx = lerp(-9, 0, o); sk = lerp(-18, 0, o); op = 1; break;
+      case 'right': tx = lerp(9, 0, o); sk = lerp(18, 0, o); op = 1; break;
+      case 'rise': ty = lerp(0.9, 0, o); op = p; break;
+      case 'drop': ty = lerp(-7, 0, bounce(p)); rot = pc.spin * 0.5 * (1 - p); op = 1; break;
+      case 'flip': pre = 'perspective(6em) rotateX(' + lerp(-95, 0, e).toFixed(2) + 'deg) '; op = Math.min(1, p * 2); break;
+      case 'wipe': tx = lerp(-0.4, 0, o); op = Math.min(1, p * 4); st.setProperty('--p', o.toFixed(3)); break;
+      case 'flash': sc = lerp(1.7, 1, e); rot = pc.spin * 0.4 * (1 - e); break;
+    }
+    if (pc.kind === 'never') rot += Math.sin(t * 34) * 1.6 * Math.exp(-dt * 2.2);
+    if (pc.kind === 'strike') st.setProperty('--p', out3(clamp((dt - 0.1) / 0.14)).toFixed(3));
+    if (pc.kind === 'like' && !pc.wave) sc *= 1 + 0.05 * Math.sin(t * 12.566 - 3) * Math.exp(-dt * 1.2);
+    if (pc.wave) ty += Math.sin(t * 8 + pc.wave * 0.75) * 0.08;
+    st.opacity = op.toFixed(3);
+    st.transform = pre + 'translate(' + tx.toFixed(3) + 'em,' + ty.toFixed(3) + 'em) rotate(' + rot.toFixed(2) + 'deg) skewX(' + sk.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+  }
+
+  var useCam = true, useText = true, useLogo = true, logo = $('logo');
 
   function camera(t) {
     var sh = shotAt(t), p = clamp((t - sh.a) / (Math.min(sh.b, DUR) - sh.a));
@@ -359,26 +456,31 @@ h2 {
     // text rides the shake a little so the hits land on the words too
     textLayer.style.transform = useCam ? 'translate(' + (c.sx * 0.9).toFixed(3) + '%,' + (c.sy * 0.9).toFixed(3) + '%)' : 'none';
     textLayer.style.visibility = useText ? 'visible' : 'hidden';
+    // logo: pops in at the start, then breathes on the beat
+    var lp = clamp((t - 0.12) / 0.3), lb = (((t - 0.24) % 0.5) + 0.5) % 0.5;
+    logo.style.opacity = Math.min(1, lp * 3).toFixed(3);
+    logo.style.transform = 'translate(-50%,-50%) scale(' + (lerp(0.4, 1, back(lp)) * (1 + (t > 1.4 ? 0.05 * Math.exp(-lb * 10) : 0))).toFixed(4) + ')';
+    logo.style.visibility = useLogo ? 'visible' : 'hidden';
 
     for (var i = 0; i < LINES.length; i++) {
       var L = LINES[i];
-      if (t < L.in - 0.08 || t > L.out + 0.16) { L.el.style.visibility = 'hidden'; continue; }
-      var q = clamp((t - L.out) / 0.13), age = Math.max(0, t - L.in);
-      var ls = (1 + age * 0.018) * (1 + q * 0.25);
+      if (t < L.in - 0.2 || t > L.out + 0.2) { L.el.style.visibility = 'hidden'; continue; }
       L.el.style.visibility = 'visible';
-      L.el.style.opacity = (1 - q).toFixed(3);
-      L.el.style.transform = 'translate(-50%,-50%) rotate(' + (L.rot + Math.sin(t * 2.2 + i) * 0.7).toFixed(2) + 'deg) scale(' + ls.toFixed(4) + ')';
-      for (var j = 0; j < L.words.length; j++) {
-        var w = L.words[j], dt = t - w.t;
-        if (dt < 0) { w.el.style.opacity = 0; continue; }
-        var p = clamp(dt / (w.tag ? 0.22 : 0.17)), e = back(p);
-        var big = w.kind === 'never' ? 3.2 : w.kind === 'like' ? 2.8 : w.tag ? 1.3 : 2.1;
-        var sc = lerp(big, 1, e), rot = w.spin * (1 - e), ty = 0;
-        if (w.kind === 'never') { rot += -3 + Math.sin(t * 34) * 1.6 * Math.exp(-dt * 2.2); }
-        if (w.kind === 'like') { sc *= 1 + 0.05 * Math.sin(t * 12.566 - 3) * Math.exp(-dt * 1.2); rot += 2; }
-        if (w.kind === 'q') { rot += 12 + Math.sin(t * 9) * 8; }
-        w.el.style.opacity = Math.min(1, p * 3).toFixed(3);
-        w.el.style.transform = 'translateY(' + ty + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+      var q = clamp((t - L.out) / 0.16), q2 = q * q, age = Math.max(0, t - L.in);
+      for (var k = 0; k < L.blocks.length; k++) {
+        var B = L.blocks[k], ex = 0, ey = 0, er = 0, es = 1 + age * 0.018, eo = 1;
+        switch (B.exit) {
+          case 'pop': es *= 1 + q * 0.3; eo = 1 - q; break;
+          case 'fall': ey = q2 * 34; er = q * 14; eo = 1 - q2; break;
+          case 'left': ex = -q2 * 130; break;
+          case 'right': ex = q2 * 130; break;
+          case 'up': ey = -q * 16; eo = 1 - q; break;
+          case 'shrink': es *= 1 - q * 0.6; eo = 1 - q; break;
+        }
+        B.el.style.opacity = eo.toFixed(3);
+        B.el.style.transform = 'translate(' + (-B.ax * 100) + '%,-50%) translate(' + ex.toFixed(2) + 'cqw,' + ey.toFixed(2) + 'cqw) rotate(' +
+          (B.rot + er + Math.sin(t * 2.2 + i + k) * 0.7).toFixed(2) + 'deg) skewX(' + (B.skew || 0) + 'deg) scale(' + es.toFixed(4) + ')';
+        for (var j = 0; j < B.pieces.length; j++) piece(B.pieces[j], t);
       }
     }
   }
@@ -405,6 +507,7 @@ h2 {
     if (ev.code === 'Space' && !/^(BUTTON|INPUT)$/.test(ev.target.tagName)) { ev.preventDefault(); toggle(); }
   });
   $('swText').addEventListener('change', function () { useText = this.checked; });
+  $('swLogo').addEventListener('change', function () { useLogo = this.checked; });
   $('swCam').addEventListener('change', function () { useCam = this.checked; });
   $('swGuide').addEventListener('change', function () { $('guide').hidden = !this.checked; });
 
