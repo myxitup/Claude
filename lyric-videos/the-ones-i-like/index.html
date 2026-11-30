@@ -115,10 +115,8 @@ body {
 .row.barY .w { color: var(--ink); }
 .blk.tag .w { -webkit-text-stroke: .2em var(--ink); text-shadow: none; }
 
-.logo { position: absolute; left: 50%; top: 5.6%; width: 31cqw; transform: translate(-50%, -50%); pointer-events: none; will-change: transform, opacity; }
+.logo { position: absolute; left: 50%; top: 6.6%; width: 50cqw; transform: translate(-50%, -50%); pointer-events: none; will-change: transform, opacity; }
 .logo svg { display: block; width: 100%; height: auto; overflow: visible; }
-.logo .edge { fill: var(--ink); stroke: var(--ink); stroke-width: 30; stroke-linejoin: round; }
-.logo .edge .m { fill: none; stroke-width: 88; }
 .logo .face { fill: #fbcc0a; }
 .logo .face .m { fill: none; stroke: #fbcc0a; stroke-width: 58; }
 
@@ -196,7 +194,7 @@ h2 {
       <div class="flash" id="flash"></div>
       <div class="vig"></div>
       <div class="text" id="text"></div>
-      <div class="logo" id="logo" aria-label="myxy"><svg viewBox="0 196 2000 262" role="img"><g class="edge"><path class="m" d="M37 427V210M37 300Q37 239 100 239H228Q291 239 291 300V427M291 300Q291 239 355 239H485Q548 239 548 300V427"/><path d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/><path d="M1068 224H1178L1293 297L1412 224H1520L1348 331L1518 438H1410L1292 366L1175 436H1068L1237 331Z"/><path transform="translate(942 11)" d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/></g><g class="face"><path class="m" d="M37 427V210M37 300Q37 239 100 239H228Q291 239 291 300V427M291 300Q291 239 355 239H485Q548 239 548 300V427"/><path d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/><path d="M1068 224H1178L1293 297L1412 224H1520L1348 331L1518 438H1410L1292 366L1175 436H1068L1237 331Z"/><path transform="translate(942 11)" d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/></g></svg></div>
+      <div class="logo" id="logo" aria-label="myxy"><svg viewBox="0 196 2000 262" role="img"><g class="face"><path class="m" d="M37 427V210M37 300Q37 239 100 239H228Q291 239 291 300V427M291 300Q291 239 355 239H485Q548 239 548 300V427"/><path d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/><path d="M1068 224H1178L1293 297L1412 224H1520L1348 331L1518 438H1410L1292 366L1175 436H1068L1237 331Z"/><path transform="translate(942 11)" d="M593 210L667 235V320Q667 345 710 345H935Q973 345 973 320V240L1050 214V360Q1050 428 935 428H612L708 392H935Q960 392 972 375Q950 379 935 379H700Q593 379 593 325Z"/></g></svg></div>
       <div class="guide" id="guide" hidden><i class="t"></i><i class="r"></i><i class="b"></i></div>
       <button class="bigplay" id="bigplay" aria-label="Play">
         <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg>
@@ -252,10 +250,10 @@ h2 {
         [13, [['the', 2.00], ['ones', 2.24]]],
         [24, [['I', 2.54], ['like', 2.74, 'like']]] ] } ] },
 
-    { in: 3.46, out: 5.66, say: 'they seem to never like me', name: 'split top and bottom, NEVER stamped', blocks: [
-      { x: 50, y: 13, ax: .5, rot: -2, anim: 'rise', exit: 'up', rows: [[9.5, [['they', 3.46, 'chip'], ['seem', 3.66, 'chip'], ['to', 3.96, 'chip']]]] },
-      { x: 50, y: 69, ax: .5, rot: -8, anim: 'stamp', exit: 'fall', rows: [[27, [['never', 4.22, 'never']]]] },
-      { x: 50, y: 83, ax: .5, rot: -3, anim: 'wipe', exit: 'fall', rows: [[16, [['like', 4.74, 'hl'], ['me', 5.22, 'hl']]]] } ] },
+    { in: 3.46, out: 5.66, say: 'they seem to never like me', name: 'small chips, NEVER stamped, highlighter swipe', blocks: [
+      { x: 50, y: 57, ax: .5, rot: -6, anim: 'rise', exit: 'up', rows: [[9.5, [['they', 3.46, 'chip'], ['seem', 3.66, 'chip'], ['to', 3.96, 'chip']]]] },
+      { x: 50, y: 68, ax: .5, rot: -8, anim: 'stamp', exit: 'fall', rows: [[27, [['never', 4.22, 'never']]]] },
+      { x: 50, y: 81, ax: .5, rot: -3, anim: 'wipe', exit: 'fall', rows: [[16, [['like', 4.74, 'hl'], ['me', 5.22, 'hl']]]] } ] },
 
     { in: 5.74, out: 7.42, say: 'and the ones that like me', name: 'ribbons shooting in from both sides', blocks: [
       { x: -3, y: 73, ax: 0, rot: -4, anim: 'pop', exit: 'left', rowAnim: 'left', rows: [[11, [['and', 5.74], ['the', 5.98], ['ones', 6.22]], 'barY']] },
@@ -266,20 +264,20 @@ h2 {
         [38, [['I', 7.50]]], [30, [['seem', 7.70]]], [36, [['to', 7.96]]],
         [27, [['never', 8.24, 'strike']]], [36, [['like', 8.76, 'like']]] ] } ] },
 
-    { in: 9.46, out: 11.36, say: 'How comes the ones I like', name: 'scattered around her face', blocks: [
-      { x: 6, y: 13.5, ax: 0, rot: -6, anim: 'left', exit: 'left', rows: [[12, [['How', 9.46], ['comes', 9.70]]]] },
+    { in: 9.46, out: 11.36, say: 'How comes the ones I like', name: 'zigzag down the lower frame', blocks: [
+      { x: 6, y: 58, ax: 0, rot: -6, anim: 'left', exit: 'left', rows: [[12, [['How', 9.46], ['comes', 9.70]]]] },
       { x: 94, y: 70, ax: 1, rot: 5, anim: 'right', exit: 'right', rows: [[13, [['the', 9.98, 'chip'], ['ones', 10.22, 'chip']]]] },
       { x: 50, y: 84, ax: .5, rot: -3, anim: 'zoom', exit: 'pop', rows: [[26, [['I', 10.52], ['like', 10.74, 'pinkw']]]] } ] },
 
     { in: 11.44, out: 13.66, say: 'they seem to never like me', name: 'NEVER drops in letter by letter, highlighter swipe', blocks: [
-      { x: 50, y: 53, ax: .5, rot: 2, anim: 'rise', exit: 'up', rows: [[9.5, [['they', 11.44], ['seem', 11.68], ['to', 11.96]]]] },
-      { x: 50, y: 64, ax: .5, rot: 2, anim: 'drop', exit: 'fall', rows: [[27, [['never', 12.24, 'like', { letters: 1 }]]]] },
-      { x: 50, y: 78, ax: .5, rot: 2, anim: 'wipe', exit: 'fall', rows: [[16, [['like', 12.74, 'hl'], ['me', 13.22, 'hl']]]] } ] },
+      { x: 50, y: 55, ax: .5, rot: 2, anim: 'rise', exit: 'up', rows: [[9.5, [['they', 11.44], ['seem', 11.68], ['to', 11.96]]]] },
+      { x: 50, y: 68.5, ax: .5, rot: 2, anim: 'drop', exit: 'fall', rows: [[27, [['never', 12.24, 'like', { letters: 1 }]]]] },
+      { x: 50, y: 81.5, ax: .5, rot: 2, anim: 'wipe', exit: 'fall', rows: [[16, [['like', 12.74, 'hl'], ['me', 13.22, 'hl']]]] } ] },
 
-    { in: 13.74, out: 15.70, say: 'and the ones that like me', name: 'slanted headline flipping in at the top', blocks: [
-      { x: 50, y: 17, ax: .5, rot: -3, skew: -10, anim: 'flip', exit: 'up', rows: [
-        [11, [['and', 13.74], ['the', 13.96], ['ones', 14.18]]],
-        [15, [['that', 14.46], ['like', 14.72, 'like'], ['me', 15.22]]] ] } ] },
+    { in: 13.74, out: 15.70, say: 'and the ones that like me', name: 'slanted headline flipping in', blocks: [
+      { x: 50, y: 70, ax: .5, rot: -3, skew: -10, anim: 'flip', exit: 'up', rows: [
+        [12, [['and', 13.74], ['the', 13.96], ['ones', 14.18]]],
+        [17, [['that', 14.46], ['like', 14.72, 'like'], ['me', 15.22]]] ] } ] },
 
     { in: 15.84, out: 16.76, say: "I don't know", name: 'wavy shrug, lower left', blocks: [
       { x: 8, y: 72, ax: 0, rot: -7, anim: 'rise', exit: 'left', rows: [
@@ -290,9 +288,9 @@ h2 {
       { x: 50, y: 71, ax: .5, rot: 4, anim: 'slam', exit: 'pop', rows: [
         [13, [['I', 16.84], ["don't", 16.98]]],
         [27, [['know', 17.22, 'like', W]]] ] },
-      { x: 84, y: 55, ax: .5, rot: 14, anim: 'zoom', exit: 'pop', rows: [[22, [['?', 17.28, 'pinkw']]]] },
-      { x: 15, y: 58, ax: .5, rot: -16, anim: 'zoom', exit: 'pop', rows: [[16, [['?', 17.34, 'like']]]] },
-      { x: 76, y: 88, ax: .5, rot: 8, anim: 'zoom', exit: 'pop', rows: [[13, [['?', 17.40]]]] } ] }
+      { x: 86, y: 61, ax: .5, rot: 14, anim: 'zoom', exit: 'pop', rows: [[22, [['?', 17.28, 'pinkw']]]] },
+      { x: 13, y: 64, ax: .5, rot: -16, anim: 'zoom', exit: 'pop', rows: [[16, [['?', 17.34, 'like']]]] },
+      { x: 78, y: 87, ax: .5, rot: 8, anim: 'zoom', exit: 'pop', rows: [[13, [['?', 17.40]]]] } ] }
   ];
 
   // ---------- Camera: one move per shot, cut to the picture edits ----------
@@ -405,7 +403,7 @@ h2 {
       case 'left': tx = lerp(-9, 0, o); sk = lerp(-18, 0, o); op = 1; break;
       case 'right': tx = lerp(9, 0, o); sk = lerp(18, 0, o); op = 1; break;
       case 'rise': ty = lerp(0.9, 0, o); op = p; break;
-      case 'drop': ty = lerp(-7, 0, bounce(p)); rot = pc.spin * 0.5 * (1 - p); op = 1; break;
+      case 'drop': ty = lerp(-1.7, 0, bounce(p)); rot = pc.spin * 0.5 * (1 - p); op = Math.min(1, p * 5); break;
       case 'flip': pre = 'perspective(6em) rotateX(' + lerp(-95, 0, e).toFixed(2) + 'deg) '; op = Math.min(1, p * 2); break;
       case 'wipe': tx = lerp(-0.4, 0, o); op = Math.min(1, p * 4); st.setProperty('--p', o.toFixed(3)); break;
       case 'flash': sc = lerp(1.7, 1, e); rot = pc.spin * 0.4 * (1 - e); break;
