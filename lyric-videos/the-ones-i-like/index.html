@@ -1,0 +1,440 @@
+<title>The Ones I Like</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* Layout: an edit bay. Vertical monitor on the left, cue sheet on the right; stacks on a phone. */
+:root {
+  --bg: #15121b;
+  --panel: #1f1b28;
+  --line: #322c40;
+  --fg: #f4f0f8;
+  --muted: #9d95ad;
+  --pink: #ff2e7e;
+  --yellow: #ffe600;
+  --ink: #0d0b12;
+  --display: "Anton", "Impact", "Arial Narrow Bold", sans-serif;
+  --ui: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); }
+body {
+  color: var(--fg);
+  font-family: var(--ui);
+  font-size: 15px;
+  line-height: 1.45;
+  padding-block: 20px 32px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.bay {
+  max-width: 900px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+@media (max-width: 760px) {
+  .bay { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .side { width: 100%; max-width: 380px; }
+}
+.monitor { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }
+
+/* ---------- The frame ---------- */
+.stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1080 / 1888;
+  container-type: inline-size;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #000;
+  outline: 1px solid var(--line);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+.flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+.vig {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 45%, transparent 55%, rgba(8, 4, 14, .45) 100%);
+}
+.text { position: absolute; inset: 0; pointer-events: none; will-change: transform; }
+.lyric {
+  position: absolute; left: 50%; top: 67%;
+  display: flex; flex-direction: column; align-items: center; gap: 1.2cqw;
+  font-family: var(--display);
+  text-transform: uppercase;
+  line-height: .98;
+  white-space: nowrap;
+  visibility: hidden;
+}
+.row { display: flex; gap: .24em; align-items: center; justify-content: center; }
+.row.s { font-size: 10.5cqw; }
+.row.m { font-size: 13cqw; }
+.row.l { font-size: 19cqw; }
+.row.xl { font-size: 24cqw; }
+.row.tag { font-size: 5.2cqw; letter-spacing: .28em; }
+.w {
+  display: inline-block;
+  color: #fff;
+  -webkit-text-stroke: .13em var(--ink);
+  paint-order: stroke fill;
+  text-shadow: .055em .07em 0 var(--pink);
+  will-change: transform, opacity;
+}
+.w.like { color: var(--yellow); text-shadow: .055em .07em 0 var(--pink); }
+.w.never {
+  background: var(--pink); color: #fff;
+  -webkit-text-stroke: 0;
+  text-shadow: none;
+  padding: .02em .16em .06em;
+  box-shadow: .06em .07em 0 var(--ink);
+}
+.w.q { color: var(--yellow); }
+.row.tag .w { -webkit-text-stroke: .2em var(--ink); text-shadow: none; }
+
+.guide { position: absolute; inset: 0; pointer-events: none; }
+.guide i { position: absolute; background: rgba(255, 46, 126, .2); border: 1px dashed rgba(255, 255, 255, .55); }
+.guide .b { left: 0; right: 0; bottom: 0; height: 19%; }
+.guide .r { right: 0; width: 15%; top: 42%; bottom: 19%; }
+.guide .t { left: 0; right: 0; top: 0; height: 8%; }
+
+.bigplay {
+  position: absolute; inset: 0; margin: auto;
+  width: 22cqw; height: 22cqw; border-radius: 50%;
+  border: 0; background: var(--pink); color: #fff;
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: 0 0 0 1.6cqw rgba(255, 46, 126, .25);
+}
+.bigplay svg { width: 44%; height: 44%; margin-left: 6%; }
+
+/* ---------- Transport ---------- */
+.transport { display: flex; align-items: center; gap: 12px; }
+.btn {
+  flex: none; width: 40px; height: 40px; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+  display: grid; place-items: center; cursor: pointer;
+}
+.btn svg { width: 16px; height: 16px; }
+.btn:hover { border-color: var(--pink); }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; }
+input[type="range"] { flex: 1; min-width: 0; accent-color: var(--pink); }
+.clock { font-variant-numeric: tabular-nums; color: var(--muted); font-size: 13px; flex: none; }
+
+.switches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sw { position: relative; }
+.sw input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sw span {
+  display: block; padding: 6px 13px; border-radius: 999px;
+  border: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 500;
+}
+.sw input:checked + span { background: var(--pink); border-color: var(--pink); color: #fff; }
+.sw input:focus-visible + span { outline: 2px solid var(--yellow); outline-offset: 2px; }
+
+/* ---------- Cue sheet ---------- */
+.side { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+h1 {
+  font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: 44px; line-height: 1; margin: 0; letter-spacing: .01em;
+}
+h1 em { font-style: normal; color: var(--yellow); }
+.lede { color: var(--muted); margin: 6px 0 0; max-width: 46ch; }
+h2 {
+  font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--muted); font-weight: 700; margin: 0 0 8px;
+}
+.cues { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.cues button {
+  width: 100%; text-align: left; background: none; border: 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg); font: inherit; cursor: pointer;
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 10px;
+  padding: 9px 6px;
+}
+.cues button:hover { background: var(--panel); }
+.cues .tc { color: var(--muted); font-variant-numeric: tabular-nums; font-size: 13px; padding-top: 1px; }
+.cues .ly { font-weight: 500; }
+.cues .cam { grid-column: 2; color: var(--muted); font-size: 13px; }
+.cues .on { background: var(--panel); box-shadow: inset 3px 0 0 var(--pink); }
+.cues .on .tc { color: var(--yellow); }
+.note { color: var(--muted); font-size: 13px; margin: 0; }
+</style>
+
+<div class="bay">
+  <div class="monitor">
+    <div class="stage" id="stage">
+      <video id="clip" playsinline preload="auto"></video>
+      <div class="flash" id="flash"></div>
+      <div class="vig"></div>
+      <div class="text" id="text"></div>
+      <div class="guide" id="guide" hidden><i class="t"></i><i class="r"></i><i class="b"></i></div>
+      <button class="bigplay" id="bigplay" aria-label="Play">
+        <svg viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg>
+      </button>
+    </div>
+    <div class="transport">
+      <button class="btn" id="play" aria-label="Play or pause">
+        <svg id="playicon" viewBox="0 0 16 16" fill="currentColor"><path d="M3 1.5v13l11-6.5z"/></svg>
+      </button>
+      <input type="range" id="scrub" min="0" max="17.5" step="0.01" value="0" aria-label="Scrub">
+      <span class="clock" id="clock">0:00.0</span>
+    </div>
+    <div class="switches">
+      <label class="sw"><input type="checkbox" id="swText" checked><span>Text</span></label>
+      <label class="sw"><input type="checkbox" id="swCam" checked><span>Camera moves</span></label>
+      <label class="sw"><input type="checkbox" id="swGuide"><span>Shorts safe zones</span></label>
+      <label class="sw"><input type="checkbox" id="swLoop" checked><span>Loop</span></label>
+    </div>
+  </div>
+
+  <div class="side">
+    <div>
+      <h1>The Ones <em>I Like</em></h1>
+      <p class="lede">Chorus preview, 17.5 seconds. Nothing is rendered yet. Press play, or tap a line to jump to it.</p>
+    </div>
+    <div>
+      <h2>Cue sheet</h2>
+      <ol class="cues" id="cues"></ol>
+    </div>
+    <p class="note">Switch Text or Camera moves off to compare against the original clip. Space plays and pauses.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var video = $('clip'), stage = $('stage'), textLayer = $('text'), flash = $('flash');
+  var DUR = 17.5;
+
+  // ---------- Lyric timing (seconds, from the vocal) ----------
+  // word: [text, time, class]
+  var LINES = [
+    { in: 0.25, out: 1.36, rot: 0, rows: [
+      ['tag', [['The', 0.25], ['Ones', 0.5], ['I', 0.75], ['Like', 0.9]]] ] },
+
+    { in: 1.46, out: 3.38, rot: -4, rows: [
+      ['s', [['How', 1.46], ['comes', 1.70]]],
+      ['m', [['the', 2.00], ['ones', 2.24]]],
+      ['xl', [['I', 2.54], ['like', 2.74, 'like']]] ] },
+    { in: 3.46, out: 5.66, rot: 3, rows: [
+      ['s', [['they', 3.46], ['seem', 3.66], ['to', 3.96]]],
+      ['xl', [['never', 4.22, 'never']]],
+      ['l', [['like', 4.74, 'like'], ['me', 5.22]]] ] },
+    { in: 5.74, out: 7.42, rot: -3, rows: [
+      ['s', [['and', 5.74], ['the', 5.98], ['ones', 6.22]]],
+      ['m', [['that', 6.46], ['like', 6.74, 'like'], ['me', 7.24]]] ] },
+    { in: 7.50, out: 9.36, rot: 4, rows: [
+      ['s', [['I', 7.50], ['seem', 7.70], ['to', 7.96]]],
+      ['xl', [['never', 8.24, 'never']]],
+      ['xl', [['like', 8.76, 'like']]] ] },
+
+    { in: 9.46, out: 11.36, rot: 3, rows: [
+      ['s', [['How', 9.46], ['comes', 9.70]]],
+      ['m', [['the', 9.98], ['ones', 10.22]]],
+      ['xl', [['I', 10.52], ['like', 10.74, 'like']]] ] },
+    { in: 11.44, out: 13.66, rot: -4, rows: [
+      ['s', [['they', 11.44], ['seem', 11.68], ['to', 11.96]]],
+      ['xl', [['never', 12.24, 'never']]],
+      ['l', [['like', 12.74, 'like'], ['me', 13.22]]] ] },
+    { in: 13.74, out: 15.70, rot: 3, rows: [
+      ['s', [['and', 13.74], ['the', 13.96], ['ones', 14.18]]],
+      ['m', [['that', 14.46], ['like', 14.72, 'like'], ['me', 15.22]]] ] },
+    { in: 15.84, out: 16.76, rot: -5, rows: [
+      ['m', [['I', 15.84], ["don't", 15.98]]],
+      ['l', [['know', 16.24]]] ] },
+    { in: 16.84, out: 99, rot: 5, rows: [
+      ['m', [['I', 16.84], ["don't", 16.98]]],
+      ['xl', [['know', 17.24], ['?', 17.34, 'q']]] ] }
+  ];
+
+  // ---------- Camera: one move per shot, cut to the picture edits ----------
+  // s = zoom, x/y = drift in % of frame, r = tilt in degrees. entry: punch | whip
+  var SHOTS = [
+    { a: 0.00,  b: 1.50,  s: [1.00, 1.14], x: [0, 0],    y: [0, -1],  r: [0, 0],     label: 'Slow push in' },
+    { a: 1.50,  b: 3.533, s: [1.08, 1.14], x: [-2.5, 2], y: [0, 0],   r: [-1.5, -1.5], entry: 'punch', label: 'Punch in, drift across' },
+    { a: 3.533, b: 7.00,  s: [1.05, 1.24], x: [0, 0],    y: [0, -1],  r: [1.2, -1.2], entry: 'punch', label: 'Push into her face' },
+    { a: 7.00,  b: 9.567, s: [1.12, 1.18], x: [2, -3],   y: [0, 0],   r: [2, 2],     entry: 'whip',  label: 'Whip in, slide to him' },
+    { a: 9.567, b: 11.133, s: [1.22, 1.08], x: [0, 0],   y: [-1, 0],  r: [-2, -1],   entry: 'punch', label: 'Pull back, tilted' },
+    { a: 11.133, b: 13.167, s: [1.10, 1.18], x: [3, -1], y: [0, 0],   r: [1.5, 1.5], entry: 'whip',  label: 'Whip in, creep closer' },
+    { a: 13.167, b: 14.967, s: [1.08, 1.22], x: [0, 0],  y: [0, -1],  r: [1.5, -0.5], entry: 'punch', label: 'Push in' },
+    { a: 14.967, b: 16.167, s: [1.14, 1.14], x: [0, 0],  y: [0, 0],   r: [-3, 3],    entry: 'punch', label: 'Head-tilt sway' },
+    { a: 16.167, b: 99,   s: [1.26, 1.02], x: [0, 0],    y: [0, 0],   r: [2, 0],     entry: 'punch', label: 'Settle back out' }
+  ];
+  // Hits on the big words: [time, shake amount, zoom kick]
+  var HITS = [
+    [2.74, 0.5, 0.05], [4.22, 1.3, 0.07], [4.74, 0.4, 0.04], [5.22, 0.4, 0.03],
+    [6.74, 0.4, 0.04], [8.24, 1.3, 0.07], [8.76, 0.7, 0.06],
+    [10.74, 0.5, 0.05], [12.24, 1.3, 0.07], [12.74, 0.4, 0.04], [13.22, 0.4, 0.03],
+    [14.72, 0.4, 0.04], [16.24, 0.5, 0.05], [17.24, 0.9, 0.07]
+  ];
+
+  // ---------- Build the text ----------
+  var seed = 7;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  LINES.forEach(function (line) {
+    var el = document.createElement('div');
+    el.className = 'lyric';
+    line.el = el; line.words = [];
+    line.rows.forEach(function (row) {
+      var r = document.createElement('div');
+      r.className = 'row ' + row[0];
+      row[1].forEach(function (w) {
+        var s = document.createElement('span');
+        s.className = 'w' + (w[2] ? ' ' + w[2] : '');
+        s.textContent = w[0];
+        r.appendChild(s);
+        line.words.push({ el: s, t: w[1] - 0.04, kind: w[2] || '', spin: (rnd() - 0.5) * 22, tag: row[0] === 'tag' });
+      });
+      el.appendChild(r);
+    });
+    textLayer.appendChild(el);
+  });
+
+  // ---------- Cue sheet ----------
+  function shotAt(t) { for (var i = SHOTS.length - 1; i >= 0; i--) if (t >= SHOTS[i].a) return SHOTS[i]; return SHOTS[0]; }
+  function tc(t) { var s = Math.floor(t); return '0:' + (s < 10 ? '0' : '') + s + '.' + Math.floor((t - s) * 10); }
+  var cueEls = [];
+  LINES.forEach(function (line) {
+    var words = line.words.map(function (w) { return w.el.textContent; }).join(' ').replace(' ?', '?');
+    var li = document.createElement('li'), b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span class="tc"></span><span class="ly"></span><span class="cam"></span>';
+    b.children[0].textContent = tc(line.in);
+    b.children[1].textContent = line.words[0].tag ? 'Title tag: ' + words : words;
+    b.children[2].textContent = 'Camera: ' + shotAt(line.in + 0.2).label.toLowerCase();
+    b.addEventListener('click', function () { seek(Math.max(0, line.in - 0.15)); play(); });
+    li.appendChild(b); $('cues').appendChild(li);
+    cueEls.push({ el: b, line: line });
+  });
+
+  // ---------- Frame maths ----------
+  function clamp(v) { return v < 0 ? 0 : v > 1 ? 1 : v; }
+  function lerp(a, b, p) { return a + (b - a) * p; }
+  function back(p) { var c1 = 1.70158, c3 = c1 + 1, q = p - 1; return 1 + c3 * q * q * q + c1 * q * q; }
+  function smooth(p) { return p * p * (3 - 2 * p); }
+
+  var useCam = true, useText = true;
+
+  function camera(t) {
+    var sh = shotAt(t), p = clamp((t - sh.a) / (Math.min(sh.b, DUR) - sh.a));
+    var e = smooth(p);
+    var s = lerp(sh.s[0], sh.s[1], p), x = lerp(sh.x[0], sh.x[1], e), y = lerp(sh.y[0], sh.y[1], e), r = lerp(sh.r[0], sh.r[1], e);
+    var d = t - sh.a;
+    if (sh.entry === 'punch') s += 0.13 * Math.exp(-d * 10);
+    if (sh.entry === 'whip') { x += (sh.x[0] >= 0 ? 9 : -9) * Math.exp(-d * 13); r += 2.5 * Math.exp(-d * 11); }
+    var beat = (((t - 0.24) % 0.5) + 0.5) % 0.5;           // pulse on the beat
+    if (t > 1.4) s += 0.012 * Math.exp(-beat * 12);
+    var sx = 0, sy = 0;
+    for (var i = 0; i < HITS.length; i++) {
+      var h = t - HITS[i][0];
+      if (h < 0 || h > 0.6) continue;
+      var k = Math.exp(-h * 8);
+      sx += HITS[i][1] * k * Math.sin(h * 70);
+      sy += HITS[i][1] * k * Math.cos(h * 53) * 0.8;
+      s += HITS[i][2] * Math.exp(-h * 9);
+    }
+    x += sx; y += sy;
+    // never let the edge of the picture show
+    var need = 1 + 2 * Math.abs(x) / 100 + 2 * Math.abs(y) / 100 + Math.abs(Math.sin(r * Math.PI / 180)) * 1.8;
+    if (s < need) s = need;
+    return { s: s, x: x, y: y, r: r, sx: sx, sy: sy };
+  }
+
+  function render(t) {
+    var c = camera(t);
+    video.style.transform = useCam
+      ? 'translate(' + c.x.toFixed(3) + '%,' + c.y.toFixed(3) + '%) rotate(' + c.r.toFixed(3) + 'deg) scale(' + c.s.toFixed(4) + ')'
+      : 'none';
+    // white pop on each cut
+    var sh = shotAt(t), fd = t - sh.a;
+    flash.style.opacity = (useCam && sh.a > 0 && fd < 0.3) ? (0.5 * Math.exp(-fd * 16)).toFixed(3) : 0;
+    // text rides the shake a little so the hits land on the words too
+    textLayer.style.transform = useCam ? 'translate(' + (c.sx * 0.9).toFixed(3) + '%,' + (c.sy * 0.9).toFixed(3) + '%)' : 'none';
+    textLayer.style.visibility = useText ? 'visible' : 'hidden';
+
+    for (var i = 0; i < LINES.length; i++) {
+      var L = LINES[i];
+      if (t < L.in - 0.08 || t > L.out + 0.16) { L.el.style.visibility = 'hidden'; continue; }
+      var q = clamp((t - L.out) / 0.13), age = Math.max(0, t - L.in);
+      var ls = (1 + age * 0.018) * (1 + q * 0.25);
+      L.el.style.visibility = 'visible';
+      L.el.style.opacity = (1 - q).toFixed(3);
+      L.el.style.transform = 'translate(-50%,-50%) rotate(' + (L.rot + Math.sin(t * 2.2 + i) * 0.7).toFixed(2) + 'deg) scale(' + ls.toFixed(4) + ')';
+      for (var j = 0; j < L.words.length; j++) {
+        var w = L.words[j], dt = t - w.t;
+        if (dt < 0) { w.el.style.opacity = 0; continue; }
+        var p = clamp(dt / (w.tag ? 0.22 : 0.17)), e = back(p);
+        var big = w.kind === 'never' ? 3.2 : w.kind === 'like' ? 2.8 : w.tag ? 1.3 : 2.1;
+        var sc = lerp(big, 1, e), rot = w.spin * (1 - e), ty = 0;
+        if (w.kind === 'never') { rot += -3 + Math.sin(t * 34) * 1.6 * Math.exp(-dt * 2.2); }
+        if (w.kind === 'like') { sc *= 1 + 0.05 * Math.sin(t * 12.566 - 3) * Math.exp(-dt * 1.2); rot += 2; }
+        if (w.kind === 'q') { rot += 12 + Math.sin(t * 9) * 8; }
+        w.el.style.opacity = Math.min(1, p * 3).toFixed(3);
+        w.el.style.transform = 'translateY(' + ty + 'px) rotate(' + rot.toFixed(2) + 'deg) scale(' + sc.toFixed(4) + ')';
+      }
+    }
+  }
+  window.renderAt = render;   // used later for the frame-by-frame export
+
+  // ---------- Transport ----------
+  var scrub = $('scrub'), clock = $('clock'), bigplay = $('bigplay'), scrubbing = false;
+  var ICON_PLAY = '<path d="M3 1.5v13l11-6.5z"/>', ICON_PAUSE = '<path d="M3 1.5h3.5v13H3zM9.5 1.5H13v13H9.5z"/>';
+  function play() { var p = video.play(); if (p && p.catch) p.catch(function () {}); }
+  function toggle() { if (video.paused) { if (video.currentTime >= DUR - 0.05) video.currentTime = 0; play(); } else video.pause(); }
+  function seek(t) { video.currentTime = t; }
+  function syncIcon() {
+    $('playicon').innerHTML = video.paused ? ICON_PLAY : ICON_PAUSE;
+    bigplay.hidden = !video.paused || video.currentTime > 0.05;
+  }
+  video.addEventListener('play', syncIcon);
+  video.addEventListener('pause', syncIcon);
+  video.addEventListener('ended', function () { if ($('swLoop').checked) { video.currentTime = 0; play(); } });
+  stage.addEventListener('click', toggle);
+  $('play').addEventListener('click', toggle);
+  scrub.addEventListener('input', function () { scrubbing = true; seek(parseFloat(scrub.value)); bigplay.hidden = true; });
+  scrub.addEventListener('change', function () { scrubbing = false; });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.code === 'Space' && !/^(BUTTON|INPUT)$/.test(ev.target.tagName)) { ev.preventDefault(); toggle(); }
+  });
+  $('swText').addEventListener('change', function () { useText = this.checked; });
+  $('swCam').addEventListener('change', function () { useCam = this.checked; });
+  $('swGuide').addEventListener('change', function () { $('guide').hidden = !this.checked; });
+
+  var lastCue = -1;
+  function loop() {
+    var t = Math.min(video.currentTime || 0, DUR);
+    render(t);
+    if (!scrubbing) scrub.value = t;
+    clock.textContent = tc(t);
+    var cur = -1;
+    for (var i = 0; i < cueEls.length; i++) if (t >= cueEls[i].line.in - 0.16) cur = i;
+    if (cur !== lastCue) {
+      if (lastCue >= 0) cueEls[lastCue].el.classList.remove('on');
+      if (cur >= 0) cueEls[cur].el.classList.add('on');
+      lastCue = cur;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  // ---------- Load the clip ----------
+  var src = window.__clipSrc || 'clip.mp4', triedBlob = false;
+  video.addEventListener('error', function () {
+    if (triedBlob) return; triedBlob = true;
+    fetch(src).then(function (r) { return r.blob(); }).then(function (b) { video.src = URL.createObjectURL(b); }).catch(function () {});
+  });
+  video.addEventListener('loadedmetadata', function () {
+    if (isFinite(video.duration)) { DUR = video.duration; scrub.max = DUR.toFixed(2); }
+  });
+  video.src = src;
+  syncIcon();
+  requestAnimationFrame(loop);
+})();
+</script>
